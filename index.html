@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Book Borrowing Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8b5cf6',
+                        secondary: '#7c3aed',
+                        accent: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-indigo-100 min-h-screen py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-primary mb-2">Library Book Borrowing Tracker</h1>
+            <p class="text-lg text-gray-600">Track books borrowed, returned, and overdue</p>
+            <div class="w-24 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+        </header>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Library Catalog -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i class="fas fa-book mr-2"></i> Library Catalog
+                </h2>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Search Books</label>
+                    <input type="text" id="searchBooks" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Search by title, author, or category">
+                </div>
+                
+                <div class="space-y-4 max-h-96 overflow-y-auto">
+                    <!-- Book 1 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-medium text-lg">The Great Gatsby</h3>
+                        <p class="text-gray-600">by F. Scott Fitzgerald</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="bg-purple-100 text-primary text-xs px-2 py-1 rounded">Fiction</span>
+                            <button onclick="borrowBook('The Great Gatsby', 'F. Scott Fitzgerald', 'Fiction')" class="bg-primary text-white px-3 py-1 rounded-md hover:bg-secondary transition text-sm">
+                                Borrow Book
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 2 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-medium text-lg">A Brief History of Time</h3>
+                        <p class="text-gray-600">by Stephen Hawking</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">Non-fiction</span>
+                            <button onclick="borrowBook('A Brief History of Time', 'Stephen Hawking', 'Non-fiction')" class="bg-primary text-white px-3 py-1 rounded-md hover:bg-secondary transition text-sm">
+                                Borrow Book
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 3 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-medium text-lg">Dune</h3>
+                        <p class="text-gray-600">by Frank Herbert</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">Sci-Fi</span>
+                            <button onclick="borrowBook('Dune', 'Frank Herbert', 'Sci-Fi')" class="bg-primary text-white px-3 py-1 rounded-md hover:bg-secondary transition text-sm">
+                                Borrow Book
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 4 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-medium text-lg">To Kill a Mockingbird</h3>
+                        <p class="text-gray-600">by Harper Lee</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="bg-purple-100 text-primary text-xs px-2 py-1 rounded">Fiction</span>
+                            <button onclick="borrowBook('To Kill a Mockingbird', 'Harper Lee', 'Fiction')" class="bg-primary text-white px-3 py-1 rounded-md hover:bg-secondary transition text-sm">
+                                Borrow Book
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 5 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-medium text-lg">Sapiens</h3>
+                        <p class="text-gray-600">by Yuval Noah Harari</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">Non-fiction</span>
+                            <button onclick="borrowBook('Sapiens', 'Yuval Noah Harari', 'Non-fiction')" class="bg-primary text-white px-3 py-1 rounded-md hover:bg-secondary transition text-sm">
+                                Borrow Book
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 6 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="font-medium text-lg">1984</h3>
+                        <p class="text-gray-600">by George Orwell</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">Sci-Fi</span>
+                            <button onclick="borrowBook('1984', 'George Orwell', 'Sci-Fi')" class="bg-primary text-white px-3 py-1 rounded-md hover:bg-secondary transition text-sm">
+                                Borrow Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User Information -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i class="fas fa-user mr-2"></i> User Information
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-1">User Name</label>
+                        <input type="text" id="userName" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" value="John Doe">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-1">Library Card ID</label>
+                        <input type="text" id="libraryCard" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" value="LIB-2023-001">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-1">Maximum Books Allowed</label>
+                        <input type="number" id="maxBooks" class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" value="5" min="1" max="10">
+                    </div>
+                    
+                    <div class="bg-gray-50 p-3 rounded-md">
+                        <p class="text-sm text-gray-600 mb-2">Book Categories Available:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-purple-100 text-primary text-xs px-2 py-1 rounded">Fiction</span>
+                            <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">Non-fiction</span>
+                            <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">Sci-Fi</span>
+                            <span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-1 rounded">Mystery</span>
+                            <span class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded">Romance</span>
+                        </div>
+                    </div>
+                    
+                    <div id="userMessage" class="hidden p-3 rounded-md">
+                        <!-- Messages will appear here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Borrowed Books -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i class="fas fa-clipboard-list mr-2"></i> Borrowed Books
+                </h2>
+                
+                <div id="borrowedBooks" class="space-y-3 max-h-80 overflow-y-auto mb-4">
+                    <p class="text-gray-500 text-center py-4">No books borrowed yet. Browse the catalog to borrow books.</p>
+                </div>
+                
+                <div class="flex space-x-2">
+                    <button id="checkOverdue" class="flex-1 bg-primary text-white py-2 px-4 rounded-md hover:bg-secondary transition flex items-center justify-center">
+                        <i class="fas fa-clock mr-2"></i> Check Overdue
+                    </button>
+                    <button id="returnAll" class="flex-1 bg-red-600 text-white py-2 px-4 rounded-md hover:bg-red-700 transition flex items-center justify-center">
+                        <i class="fas fa-undo mr-2"></i> Return All
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overdue Books & Processing Log -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Overdue Books Section -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i class="fas fa-exclamation-triangle mr-2"></i> Overdue Books & Fines
+                </h2>
+                
+                <div id="overdueBooks" class="space-y-4">
+                    <p class="text-gray-500 text-center py-8">Overdue books and fines will appear here.</p>
+                </div>
+            </div>
+            
+            <!-- Processing Log Section -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i class="fas fa-terminal mr-2"></i> Processing Log
+                </h2>
+                
+                <div id="processingLog" class="bg-gray-50 p-4 rounded-md max-h-80 overflow-y-auto font-mono text-sm">
+                    <p class="text-gray-500">Processing log will appear here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Library data
+        let borrowedBooks = [];
+        let maxBooksAllowed = 5;
+        
+        // Book categories
+        const categories = ['Fiction', 'Non-fiction', 'Sci-Fi', 'Mystery', 'Romance'];
+        
+        // DOM elements
+        const userNameInput = document.getElementById('userName');
+        const libraryCardInput = document.getElementById('libraryCard');
+        const maxBooksInput = document.getElementById('maxBooks');
+        const borrowedBooksDiv = document.getElementById('borrowedBooks');
+        const checkOverdueButton = document.getElementById('checkOverdue');
+        const returnAllButton = document.getElementById('returnAll');
+        const userMessage = document.getElementById('userMessage');
+        const overdueBooksDiv = document.getElementById('overdueBooks');
+        const processingLog = document.getElementById('processingLog');
+        
+        // Event listeners
+        checkOverdueButton.addEventListener('click', checkOverdueBooks);
+        returnAllButton.addEventListener('click', returnAllBooks);
+        maxBooksInput.addEventListener('change', updateMaxBooks);
+        
+        // Update max books allowed
+        function updateMaxBooks() {
+            maxBooksAllowed = parseInt(maxBooksInput.value);
+            addToLog(`Maximum books allowed updated to ${maxBooksAllowed}`);
+        }
+        
+        // Borrow book function
+        function borrowBook(title, author, category) {
+            // Requirement 7: Use break when the user has borrowed the maximum allowed number of books
+            if (borrowedBooks.length >= maxBooksAllowed) {
+                addToLog(`BREAK: User has reached maximum allowed books (${maxBooksAllowed})`);
+                showMessage(`Cannot borrow more books. Maximum limit (${maxBooksAllowed}) reached.`, 'error');
+                return;
+            }
+            
+            // Check if book is already borrowed
+            const alreadyBorrowed = borrowedBooks.find(book => book.title === title && !book.returned);
+            if (alreadyBorrowed) {
+                showMessage(`You have already borrowed "${title}"`, 'error');
+                return;
+            }
+            
+            // Calculate due date (14 days from now)
+            const borrowDate = new Date();
+            const dueDate = new Date();
+            dueDate.setDate(borrowDate.getDate() + 14);
+            
+            // Add book to borrowed list
+            borrowedBooks.push({
+                title: title,
+                author: author,
+                category: category,
+                borrowDate: borrowDate,
+                dueDate: dueDate,
+                returned: false,
+                returnDate: null
+            });
+            
+            updateBorrowedBooksDisplay();
+            showMessage(`Successfully borrowed "${title}"`, 'success');
+            addToLog(`Book borrowed: "${title}" by ${author}`);
+        }
+        
+        // Update borrowed books display
+        function updateBorrowedBooksDisplay() {
+            if (borrowedBooks.length === 0) {
+                borrowedBooksDiv.innerHTML = '<p class="text-gray-500 text-center py-4">No books borrowed yet. Browse the catalog to borrow books.</p>';
+                return;
+            }
+            
+            borrowedBooksDiv.innerHTML = '';
+            
+            // Requirement 1: Use a for loop to display all books borrowed by a user
+            for (let i = 0; i < borrowedBooks.length; i++) {
+                const book = borrowedBooks[i];
+                
+                // Requirement 6: Use continue to skip books that are already returned
+                if (book.returned) {
+                    continue;
+                }
+                
+                const bookItem = document.createElement('div');
+                bookItem.className = 'flex justify-between items-center p-3 bg-gray-50 rounded-lg';
+                
+                // Check if book is overdue
+                const today = new Date();
+                const isOverdue = today > book.dueDate;
+                const statusClass = isOverdue ? 'text-red-500' : 'text-green-500';
+                const statusIcon = isOverdue ? 'fa-exclamation-circle' : 'fa-check-circle';
+                
+                bookItem.innerHTML = `
+                    <div class="flex-1">
+                        <div class="font-medium">${book.title}</div>
+                        <div class="text-sm text-gray-600">by ${book.author}</div>
+                        <div class="text-xs text-gray-500">Due: ${formatDate(book.dueDate)}</div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas ${statusIcon} ${statusClass}"></i>
+                        <button onclick="returnBook('${book.title}')" class="bg-accent text-white px-3 py-1 rounded-md hover:bg-green-600 transition text-sm">
+                            Return
+                        </button>
+                    </div>
+                `;
+                
+                borrowedBooksDiv.appendChild(bookItem);
+            }
+            
+            // If all books are returned, show message
+            if (borrowedBooksDiv.innerHTML === '') {
+                borrowedBooksDiv.innerHTML = '<p class="text-gray-500 text-center py-4">All books have been returned.</p>';
+            }
+        }
+        
+        // Return book function
+        function returnBook(title) {
+            const book = borrowedBooks.find(b => b.title === title && !b.returned);
+            if (book) {
+                book.returned = true;
+                book.returnDate = new Date();
+                updateBorrowedBooksDisplay();
+                showMessage(`Returned "${title}"`, 'success');
+                addToLog(`Book returned: "${title}"`);
+            }
+        }
+        
+        // Return all books
+        function returnAllBooks() {
+            let returnedCount = 0;
+            for (const book of borrowedBooks) {
+                if (!book.returned) {
+                    book.returned = true;
+                    book.returnDate = new Date();
+                    returnedCount++;
+                }
+            }
+            
+            if (returnedCount > 0) {
+                updateBorrowedBooksDisplay();
+                showMessage(`Returned ${returnedCount} book(s)`, 'success');
+                addToLog(`Returned all ${returnedCount} borrowed books`);
+            } else {
+                showMessage('No books to return', 'info');
+            }
+        }
+        
+        // Check overdue books
+        function checkOverdueBooks() {
+            // Clear previous results
+            overdueBooksDiv.innerHTML = '';
+            processingLog.innerHTML = '';
+            
+            addToLog('Checking for overdue books...');
+            
+            let totalFine = 0;
+            let overdueCount = 0;
+            
+            // Requirement 5: Use for...of loop to iterate over categories
+            addToLog('Available book categories:');
+            for (const category of categories) {
+                addToLog(`- ${category}`);
+            }
+            
+            // Check each borrowed book
+            for (const book of borrowedBooks) {
+                // Skip returned books
+                if (book.returned) continue;
+                
+                const today = new Date();
+                if (today > book.dueDate) {
+                    overdueCount++;
+                    
+                    // Requirement 2: Use a while loop to keep counting overdue days until the book is returned
+                    let overdueDays = 0;
+                    let tempDate = new Date(book.dueDate);
+                    
+                    while (tempDate < today) {
+                        overdueDays++;
+                        tempDate.setDate(tempDate.getDate() + 1);
+                    }
+                    
+                    const fine = calculateFine(overdueDays);
+                    totalFine += fine;
+                    
+                    // Create overdue book card
+                    const overdueCard = document.createElement('div');
+                    overdueCard.className = 'border border-red-200 rounded-lg p-4 bg-red-50';
+                    
+                    // Requirement 4: Use for...in loop to display all details of a book object
+                    let bookDetails = '';
+                    for (const property in book) {
+                        if (property !== 'returned' && property !== 'returnDate') {
+                            const value = property.includes('Date') ? formatDate(book[property]) : book[property];
+                            bookDetails += `<p class="text-sm"><span class="font-medium capitalize">${property}:</span> ${value}</p>`;
+                        }
+                    }
+                    
+                    overdueCard.innerHTML = `
+                        <h3 class="font-medium text-red-700 flex items-center">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>${book.title} (Overdue)
+                        </h3>
+                        ${bookDetails}
+                        <div class="mt-2 flex justify-between items-center">
+                            <span class="font-medium">Overdue: ${overdueDays} day(s)</span>
+                            <span class="font-bold text-red-700">Fine: $${fine.toFixed(2)}</span>
+                        </div>
+                    `;
+                    
+                    overdueBooksDiv.appendChild(overdueCard);
+                    
+                    addToLog(`Overdue: "${book.title}" - ${overdueDays} day(s) - Fine: $${fine.toFixed(2)}`);
+                }
+            }
+            
+            if (overdueCount === 0) {
+                overdueBooksDiv.innerHTML = '<p class="text-green-500 text-center py-4">No overdue books. Great job!</p>';
+                addToLog('No overdue books found');
+            }
+            
+            // Requirement 3: Use a do...while loop to ensure a fine message is displayed at least once
+            let messageDisplayed = false;
+            do {
+                const fineMessage = document.createElement('div');
+                fineMessage.className = `mt-4 p-3 rounded-md ${totalFine > 0 ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+                
+                fineMessage.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="font-medium">Total Fine:</span>
+                        <span class="font-bold text-lg">$${totalFine.toFixed(2)}</span>
+                    </div>
+                    <p class="text-sm mt-1">${totalFine > 0 ? 'Please pay your fines at the library counter.' : 'No fines outstanding. Thank you!'}</p>
+                `;
+                
+                overdueBooksDiv.appendChild(fineMessage);
+                messageDisplayed = true;
+            } while (!messageDisplayed);
+            
+            addToLog('Overdue book check completed');
+        }
+        
+        // Calculate fine function
+        function calculateFine(overdueDays) {
+            // $0.50 per day for the first 7 days, then $1 per day
+            if (overdueDays <= 7) {
+                return overdueDays * 0.5;
+            } else {
+                return (7 * 0.5) + ((overdueDays - 7) * 1);
+            }
+        }
+        
+        // Format date function
+        function formatDate(date) {
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+        
+        // Show message function
+        function showMessage(message, type) {
+            userMessage.classList.remove('hidden');
+            userMessage.textContent = message;
+            
+            // Set background color based on message type
+            userMessage.className = 'p-3 rounded-md';
+            if (type === 'success') {
+                userMessage.classList.add('bg-green-50', 'text-green-700');
+            } else if (type === 'error') {
+                userMessage.classList.add('bg-red-50', 'text-red-700');
+            } else {
+                userMessage.classList.add('bg-blue-50', 'text-blue-700');
+            }
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                userMessage.classList.add('hidden');
+            }, 3000);
+        }
+        
+        // Add to log function
+        function addToLog(message) {
+            const logEntry = document.createElement('p');
+            logEntry.className = 'py-1 border-b border-gray-200';
+            logEntry.innerHTML = `<span class="text-primary">[${new Date().toLocaleTimeString()}]</span> ${message}`;
+            processingLog.appendChild(logEntry);
+            processingLog.scrollTop = processingLog.scrollHeight;
+        }
+    </script>
+</body>
+</html>
